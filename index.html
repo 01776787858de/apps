@@ -323,7 +323,7 @@
         return release;
     }
 
-    async function fetchReleaseAssets() {
+    async function fetchGithubReleaseAssets() {
         const container = document.getElementById("releaseFilesContainer");
         try {
             const response = await fetch("https://api.github.com/repos/" + REPO + "/releases?per_page=100", {
@@ -441,7 +441,10 @@
                 container.appendChild(item);
             });
         } catch (error) {
-            container.textContent = "تعذر جلب التطبيقات: " + error.message;
+            // Supabase storage function unavailable (not deployed/paused/CORS):
+            // fall back to GitHub Releases list instead of showing an error.
+            console.warn("Storage list unavailable, using GitHub Releases:", error);
+            return fetchGithubReleaseAssets();
         }
     }
 
